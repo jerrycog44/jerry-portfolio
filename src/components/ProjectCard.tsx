@@ -24,10 +24,10 @@ export default function ProjectCard({ project, className = '' }: ProjectCardProp
   return (
     <article className={`group flex flex-col ${className}`}>
       <a
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open ${project.name} live site (opens in a new tab)`}
+        href={project.caseStudyUrl ?? project.liveUrl}
+        target={project.caseStudyUrl ? undefined : '_blank'}
+        rel={project.caseStudyUrl ? undefined : 'noopener noreferrer'}
+        aria-label={project.caseStudyUrl ? `View ${project.name} case study` : `Open ${project.name} live site (opens in a new tab)`}
         className="relative block aspect-[16/10] overflow-hidden rounded-2xl border border-ink/10 bg-ink"
       >
         {failed ? (
@@ -72,9 +72,20 @@ export default function ProjectCard({ project, className = '' }: ProjectCardProp
         <h3 className="mt-2 text-2xl font-bold uppercase tracking-tight sm:text-3xl">{project.name}</h3>
         <p className="mt-2 max-w-md text-base font-light leading-relaxed text-neutral-700">{project.description}</p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <ContactButton href={project.liveUrl} external tone="light">
-            View Live Project <ArrowUpRight aria-hidden className="h-4 w-4" />
-          </ContactButton>
+          {project.caseStudyUrl ? (
+            <>
+              <ContactButton href={project.caseStudyUrl} tone="light">
+                View Case Study <ArrowUpRight aria-hidden className="h-4 w-4" />
+              </ContactButton>
+              <SecondaryButton href={project.liveUrl} external tone="light">
+                View Live Project <ArrowUpRight aria-hidden className="h-4 w-4" />
+              </SecondaryButton>
+            </>
+          ) : (
+            <ContactButton href={project.liveUrl} external tone="light">
+              View Live Project <ArrowUpRight aria-hidden className="h-4 w-4" />
+            </ContactButton>
+          )}
           {project.repoUrl && (
             <SecondaryButton href={project.repoUrl} external tone="light">
               <Github aria-hidden className="h-4 w-4" /> View Source
