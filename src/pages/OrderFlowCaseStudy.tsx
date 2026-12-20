@@ -55,7 +55,7 @@ export default function OrderFlowCaseStudy() {
           <img
             src="/projects/orderflow.jpg"
             alt="OrderFlow website preview"
-            className="block aspect-[16/9] w-full object-cover object-top"
+            className="block aspect-[2.8/1] w-full object-cover"
             onError={(event) => {
               event.currentTarget.style.display = 'none'
             }}
