@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import { mkdir } from 'node:fs/promises'
 
 const sites = {
-  orderflow: 'https://orderflowlp.vercel.app/',
+  orderflow: 'https://order-flow-pi-five.vercel.app/',
   sharpwork: 'https://sharp-work-landing-page.vercel.app',
   'emeritus-tutor': 'https://emeritus-tutor.vercel.app',
   'ibetc-debate': 'https://ibetcdebateregistration.vercel.app/',

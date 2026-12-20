@@ -6,8 +6,13 @@ import HeroSection from './components/HeroSection'
 import Navbar from './components/Navbar'
 import ProjectGallery from './components/ProjectGallery'
 import ServicesSection from './components/ServicesSection'
+import OrderFlowCaseStudy from './pages/OrderFlowCaseStudy'
 
 export default function App() {
+  if (window.location.pathname === '/projects/orderflow') {
+    return <OrderFlowCaseStudy />
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <a
